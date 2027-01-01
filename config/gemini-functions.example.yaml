@@ -1,0 +1,9 @@
+protocol: gemini-functions
+runtime: lite
+mode: mock
+model:
+  provider: gemini-compatible
+  apiKeyRef: GEMINI_API_KEY
+execution:
+  realToolTransport: mcp
+  dryRunBeforeConfirm: true

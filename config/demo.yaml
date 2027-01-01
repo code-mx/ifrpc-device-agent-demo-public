@@ -1,0 +1,19 @@
+﻿mode: mock
+ifrpcMcpUrl: http://127.0.0.1:8088/api/mcp
+protocol: mcp
+runtime: lite
+profile: operator
+requireConfirmation: true
+autoConfirm: false
+scenario: device-ops-realistic
+ui:
+  theme: industrial-dark
+  animateTopology: true
+  showProtocolInspector: true
+model:
+  enabled: false
+  provider: none
+  baseUrl: http://127.0.0.1:11434
+  model: qwen3:4b
+  apiKeyRef: AI_MODEL_API_KEY
+  timeoutMs: 30000

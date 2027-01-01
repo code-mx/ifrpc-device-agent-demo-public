@@ -1,0 +1,49 @@
+{
+  "name": "ifrpc-device-agent-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-protocol ifrpc Agent Gateway device operations demo with deterministic and LangGraph runtimes.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -p tsconfig.json && vite build",
+    "test": "vitest run",
+    "scenario:lite": "tsx src/cli/runScenario.ts --runtime lite",
+    "scenario:langgraph": "tsx src/cli/runScenario.ts --runtime langgraph",
+    "scenario:ollama": "tsx src/cli/runScenario.ts --runtime lite --protocol mcp --use-ollama",
+    "scenario:protocols": "tsx src/cli/inspectProtocols.ts",
+    "ollama:probe": "tsx src/cli/probeOllama.ts",
+    "web:smoke": "tsx src/cli/webSmoke.ts",
+    "api": "tsx src/server/apiServer.ts"
+  },
+  "dependencies": {
+    "@langchain/langgraph": "^1.4.6",
+    "@vitejs/plugin-react": "^5.1.1",
+    "commander": "^14.0.2",
+    "echarts": "^6.0.0",
+    "echarts-for-react": "^3.0.2",
+    "express": "^5.2.1",
+    "framer-motion": "^12.23.26",
+    "js-yaml": "^4.1.1",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "reactflow": "^11.11.4",
+    "zod": "^4.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^25.0.3",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.18",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.16"
+  },
+  "license": "Apache-2.0"
+}

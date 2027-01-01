@@ -1,0 +1,9 @@
+protocol: anthropic-tools
+runtime: lite
+mode: mock
+model:
+  provider: anthropic-compatible
+  apiKeyRef: ANTHROPIC_API_KEY
+execution:
+  realToolTransport: mcp
+  dryRunBeforeConfirm: true

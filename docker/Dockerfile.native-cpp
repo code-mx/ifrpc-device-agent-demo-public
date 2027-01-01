@@ -1,0 +1,24 @@
+FROM ubuntu:24.04 AS build
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential cmake ninja-build ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt
+COPY --from=ifrpc . /opt/ifrpc
+COPY . /opt/demo
+
+WORKDIR /opt/demo
+RUN cmake -S native/cpp-device-system -B /tmp/build-native-cpp -G Ninja \
+      -DIFRPC_ROOT=/opt/ifrpc \
+      -DCMAKE_BUILD_TYPE=Release \
+    && cmake --build /tmp/build-native-cpp -j
+
+FROM ubuntu:24.04
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=build /tmp/build-native-cpp/ifrpc_device_system /usr/local/bin/ifrpc_device_system
+EXPOSE 18080 18081
+ENTRYPOINT ["/usr/local/bin/ifrpc_device_system"]

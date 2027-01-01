@@ -1,0 +1,17 @@
+# Dependencies and local build cache
+node_modules/
+build/
+coverage/
+.vite/
+
+# Local credentials / runtime overrides
+.env
+.env.*
+!.env.example
+!config/.env.example
+
+# Docker Compose demo copies committed dist/ so it can run without pulling a Node build image.
+# Regenerate it with `npm run build` before release commits.
+
+*.log
+.DS_Store

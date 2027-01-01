@@ -1,0 +1,28 @@
+{
+  "id": "device-ops-realistic",
+  "title": "上海东区产线 3 设备采集延迟异常",
+  "site": "shanghai-east",
+  "line": "line-3",
+  "selector": "site=shanghai-east,line=line-3",
+  "incident": {
+    "started_at": "2026-06-25T09:18:00+08:00",
+    "service_group": "device-ingest-east",
+    "symptoms": [
+      "p95 latency 1480ms",
+      "service-group health 62",
+      "32 sensors intermittent offline",
+      "MQTT session churn"
+    ]
+  },
+  "expected_agent_flow": [
+    "read manifest",
+    "query monitor objects by selector",
+    "query device statuses",
+    "diagnose root cause",
+    "dry-run remediation",
+    "wait for confirmation",
+    "execute confirmed remediation",
+    "verify recovery",
+    "create ticket and audit report"
+  ]
+}

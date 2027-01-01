@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# Built frontend assets are committed so Docker Compose can serve the demo without a Node build image.
+# They are generated artifacts; skip diff/whitespace checks for minified bundles and sourcemaps.
+dist/** -diff -whitespace
+*.map -diff -whitespace

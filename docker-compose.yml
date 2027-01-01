@@ -1,0 +1,93 @@
+services:
+  ifrpc-root-center:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.native-cpp
+      additional_contexts:
+        ifrpc: ../ifrpc
+    image: ifrpc-device-agent-demo/native-cpp:latest
+    environment:
+      DEMO_ROLE: root
+      DEMO_NODE: ifrpc-root-center
+      PORT: "18080"
+      CHILD_ENDPOINTS: http://ifrpc-edge-east-a:18081,http://ifrpc-edge-east-b-c:18082
+    command: ["--role", "root", "--port", "18080"]
+    expose:
+      - "18080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  ifrpc-edge-east-a:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.native-cpp
+      additional_contexts:
+        ifrpc: ../ifrpc
+    image: ifrpc-device-agent-demo/native-cpp:latest
+    environment:
+      DEMO_ROLE: edge
+      DEMO_NODE: ifrpc-edge-east-a
+      PORT: "18081"
+      CHILD_ENDPOINTS: ""
+    command: ["--role", "edge", "--port", "18081"]
+    expose:
+      - "18081"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18081/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  ifrpc-edge-east-b-c:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.native-c
+      additional_contexts:
+        ifrpc_c: ../ifrpc-c
+    image: ifrpc-device-agent-demo/native-c:latest
+    command: ["--port", "18082"]
+    expose:
+      - "18082"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18082/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  agent-web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+      args:
+        VITE_IFRPC_AGENT_MODE: live
+        VITE_IFRPC_MCP_URL: /api/mcp
+        VITE_AGENT_RUNTIME: lite
+        VITE_AI_PROTOCOL: mcp
+    image: ifrpc-device-agent-demo/web:latest
+    expose:
+      - "80"
+    depends_on:
+      ifrpc-root-center:
+        condition: service_healthy
+
+  demo-gateway:
+    image: nginx:1.27-alpine
+    ports:
+      - "8088:80"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      ifrpc-root-center:
+        condition: service_healthy
+      agent-web:
+        condition: service_started
+      ifrpc-edge-east-a:
+        condition: service_healthy
+      ifrpc-edge-east-b-c:
+        condition: service_healthy

@@ -1,0 +1,12 @@
+protocol: openai-tools
+runtime: lite
+mode: mock
+ifrpcMcpUrl: http://127.0.0.1:8080/api/mcp
+model:
+  provider: openai-compatible
+  baseUrl: http://127.0.0.1:11434/v1
+  apiKeyRef: OPENAI_API_KEY
+  model: local-demo-model
+execution:
+  realToolTransport: mcp
+  dryRunBeforeConfirm: true

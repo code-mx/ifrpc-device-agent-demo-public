@@ -1,0 +1,9 @@
+protocol: langchain-tools
+runtime: langgraph
+mode: mock
+framework:
+  package: "@langchain/langgraph"
+  graph: "discover -> inspect -> diagnose -> plan -> execute -> verify -> report"
+execution:
+  realToolTransport: mcp
+  dryRunBeforeConfirm: true

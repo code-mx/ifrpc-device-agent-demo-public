@@ -133,6 +133,16 @@ sequenceDiagram
 
 ## 一键 Docker 演示
 
+### 镜像模式（镜像仅随商业交付/定向提供，公开发布待决策）
+
+```powershell
+cd ifrpc-device-agent-demo
+docker compose -f docker-compose.public.yml up -d
+# 打开 http://127.0.0.1:8088/
+```
+
+### 源码模式（需要 ifrpc / ifrpc-c SDK 与本项目同级；SDK 随商业许可提供）
+
 ```powershell
 cd ifrpc-device-agent-demo
 docker compose up --build -d
